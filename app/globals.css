@@ -1,0 +1,150 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* Dark mode follows the device setting (next-themes adds .dark to <html>). */
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-poppins), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* shadcn semantic tokens */
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+
+  /* Plate Coach brand tokens */
+  --color-primary-dark: var(--primary-dark);
+  --color-brand: var(--brand);
+  --color-orange: var(--orange);
+  --color-orange-strong: var(--orange-strong);
+  --color-energy: var(--energy);
+  --color-muscle: var(--muscle);
+  --color-veg: var(--veg);
+  --color-hydrate: var(--hydrate);
+  --color-surface: var(--card);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --background: #f8faf5;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+  /* Buttons use green-700 so white label text passes WCAG AA (green-600 is the brand/visual green). */
+  --primary: #15803d;
+  --primary-dark: #166534;
+  --primary-foreground: #ffffff;
+  --brand: #16a34a;
+  --secondary: #ecf5e9;
+  --secondary-foreground: #14532d;
+  --muted: #eef2ea;
+  --muted-foreground: #5b6779;
+  --accent: #fff1e6;
+  --accent-foreground: #9a3412;
+  --orange: #f97316;
+  --orange-strong: #c2410c;
+  --destructive: #dc2626;
+  --border: #e2e8dc;
+  --input: #d6ddd0;
+  --ring: #16a34a;
+  --radius: 0.75rem;
+
+  --energy: #eab308;
+  --muscle: #ef4444;
+  --veg: #22c55e;
+  --hydrate: #3b82f6;
+}
+
+.dark {
+  --background: #0b1210;
+  --foreground: #e8efe9;
+  --card: #131c19;
+  --card-foreground: #e8efe9;
+  --popover: #131c19;
+  --popover-foreground: #e8efe9;
+  --primary: #22c55e;
+  --primary-dark: #16a34a;
+  --primary-foreground: #052e16;
+  --brand: #22c55e;
+  --secondary: #1b2a23;
+  --secondary-foreground: #bbf7d0;
+  --muted: #1a2420;
+  --muted-foreground: #a3b1a9;
+  --accent: #2a1a10;
+  --accent-foreground: #fdba74;
+  --orange: #fb923c;
+  --orange-strong: #fb923c;
+  --destructive: #f87171;
+  --border: #24312b;
+  --input: #2e3d36;
+  --ring: #4ade80;
+
+  --energy: #facc15;
+  --muscle: #f87171;
+  --veg: #4ade80;
+  --hydrate: #60a5fa;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading tracking-tight;
+    line-height: 1.2;
+  }
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
